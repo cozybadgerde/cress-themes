@@ -14,7 +14,7 @@ Cozy Badger.
 | [Fern](themes/fern/) | Documentation, manuals, and guides. A sidebar and a compact, sans-serif reading layout without JavaScript. |
 
 Each theme is a standalone package. Installing one doesn't require the others.
-The [themes overview](docs/themes.md) has a screenshot of each.
+The [themes overview](docs/THEMES.md) has a screenshot of each.
 
 ## Install a theme
 
@@ -55,7 +55,7 @@ covers sites and theme selection.
 
 ## Documentation
 
-- [Themes overview](docs/themes.md): screenshots and details for each theme.
+- [Themes overview](docs/THEMES.md): screenshots and details for each theme.
 - [Developer guide](docs/DEVELOPER.md): preview themes and run the checks.
 - [Release guide](docs/RELEASE.md): sign tags, publish releases, and verify
   assets.
