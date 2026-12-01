@@ -74,3 +74,14 @@ Version 0.2.0. Details are in the [Aster README](../themes/aster/README.md).
 
 The preview uses a CC0 photograph by
 [Chuck Grimmett](https://commons.wikimedia.org/wiki/File:Coffee_Beans,_color_(28183654506).jpg).
+
+## Fern
+
+![Fern documentation: a quiet sidebar beside a compact getting-started guide with code examples.](assets/fern.webp)
+
+A documentation theme for small projects, manuals, and game guides. Main
+navigation stays in a stationary sidebar on wide screens and a native disclosure
+on phones. A sans-serif reading column keeps code blocks and wide tables
+contained. Fern has no JavaScript or generated table of contents.
+
+Version 0.4.0. Details are in the [Fern README](../themes/fern/README.md).

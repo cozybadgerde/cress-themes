@@ -1,0 +1,9 @@
+{{template "document-start" .}}
+    <main id="main" tabindex="-1">
+      <article>
+        {{template "page-heading" .}}
+        {{template "title-image" .}}
+        <div class="prose">{{.Body}}</div>
+      </article>
+    </main>
+{{template "document-end" .}}

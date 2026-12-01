@@ -1,0 +1,7 @@
+pre .k, pre .kd, pre .kn, pre .kp, pre .kr, pre .kt,
+pre .o, pre .ow { color: #75439a; font-weight: 600; }
+pre .s, pre .s1, pre .s2, pre .sa, pre .sb, pre .sc,
+pre .sd, pre .se, pre .sh, pre .si, pre .sr, pre .ss, pre .sx { color: #17655d; }
+pre .c, pre .c1, pre .cm, pre .cp, pre .cs { color: #59656d; font-style: italic; }
+pre .m, pre .mb, pre .mf, pre .mh, pre .mi, pre .mo,
+pre .il, pre .na, pre .nb, pre .nc, pre .nf, pre .nt { color: #85420f; }
