@@ -10,6 +10,7 @@ Cozy Badger.
 | [Mariposa](themes/mariposa/) | Restaurants, cafés, and food trucks. Classic broadsheet with serif type, ruled sections, and menu tables. |
 | [Iris](themes/iris/) | Photographers, artists, and tattoo studios. Bold street-poster portfolio with acid-yellow fields and uncropped artwork. |
 | [Woodruff](themes/woodruff/) | Small software and product companies. Soft forest colors, a frosted hero card, and double-framed panels. |
+| [Aster](themes/aster/) | Single-product sites. A large product image and an editorial layout for the story behind it. |
 
 Each theme is a standalone package. Installing one doesn't require the others.
 The [themes overview](docs/themes.md) has a screenshot of each.

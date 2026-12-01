@@ -1,0 +1,16 @@
+{{template "document-start" .}}
+  <main id="main" class="landing" tabindex="-1">
+    <section class="hero{{if .Image}} with-image{{end}}" aria-labelledby="page-title">
+      {{template "title-image" .}}
+      <div class="hero-copy">
+        <h1 id="page-title">{{.Title}}</h1>
+        {{with .Excerpt}}<p class="standfirst">{{.}}</p>{{end}}
+        {{template "dates" .}}
+        {{with .Site.Custom}}{{with index . "action_url"}}{{with index $.Site.Custom "action_label"}}
+        <p class="hero-action"><a href="{{index $.Site.Custom "action_url"}}">{{.}}</a></p>
+        {{end}}{{end}}{{end}}
+      </div>
+    </section>
+    {{with .Body}}<div class="prose landing-story">{{.}}</div>{{end}}
+  </main>
+{{template "document-end" .}}

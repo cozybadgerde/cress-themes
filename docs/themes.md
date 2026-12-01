@@ -61,3 +61,16 @@ code, and list cards have rounded double frames. Landing pages open with a
 full-width hero and a frosted title card.
 
 Version 0.1.0. Details are in the [Woodruff README](../themes/woodruff/README.md).
+
+## Aster
+
+![Aster landing page: a large photograph of coffee beans behind the product title and a shop link.](assets/aster.webp)
+
+An editorial theme for a single product. A large opening image leads into a
+product story with room for photographs, captions, and a link to an external
+shop, subscription, store overview, or contact page.
+
+Version 0.2.0. Details are in the [Aster README](../themes/aster/README.md).
+
+The preview uses a CC0 photograph by
+[Chuck Grimmett](https://commons.wikimedia.org/wiki/File:Coffee_Beans,_color_(28183654506).jpg).
