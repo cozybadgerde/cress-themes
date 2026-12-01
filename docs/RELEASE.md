@@ -5,37 +5,51 @@ Run the commands below from the repository root. The
 
 ## Versioning
 
-The collection uses SemVer tags, starting with `v0.1.0-pre.0` and `v0.1.0`.
+The collection uses SemVer tags such as `v0.2.0-pre.0` and `v0.2.0`.
 Its version is independent of the Cress version. Each theme declares its
 supported Cress major and minimum version in `theme.json`; the checks build
 all themes against the Cress version pinned in `mise.toml`.
 
 Use a collection minor release for a new theme or a visible theme change,
 and a patch release for fixes only. A 0.x release does not promise a stable
-1.0 API. Each theme keeps its own SemVer in `theme.json`. Increase it when
-that theme changes, leave unchanged themes alone, and describe breaking
-theme changes in the release notes.
+1.0 API. Every theme's `theme.json` uses the collection's major.minor.patch
+version, including themes whose content has not changed. Update all themes
+together when preparing a release, not during unreleased iterations.
+Describe breaking theme changes in the release notes.
 
 The workflow accepts full SemVer, including prerelease identifiers and
-build metadata. Build metadata does not affect version precedence.
+build metadata. Prerelease tags use the target final theme version: for
+`v0.2.0-pre.0`, every theme declares `0.2.0`. Build metadata does not affect
+theme versions or version precedence.
 
 For comparison, it selects the highest lower collection version whose tag
 is reachable from the tagged commit, including prereleases on the same
-commit. It ignores unrelated tags and higher collection versions. Changed
-themes must have a higher version than in that baseline. New themes are
-listed as added; with no baseline, all themes are added.
+commit. It ignores unrelated tags and higher collection versions. Every
+theme must match the collection's major.minor.patch version. New themes are
+listed as added; with no baseline, all themes are added. Version-only
+updates also count as changed packages.
 
 Before tagging, compare the theme directories with that baseline, for
 example:
 
 ```sh
-git diff --stat v0.1.0 -- themes/
+git diff --stat v0.1.2 -- themes/
 ```
 
-Replace `v0.1.0` with the applicable baseline. For each changed theme,
-increase the version in its `theme.json`. Commit these changes before
+Replace `v0.1.2` with the applicable baseline. Set the version in every
+theme's `theme.json` to the target release version. Commit these changes before
 creating the tag. A failed release run still leaves its pushed tag pointing
 at the old commit; a version bump in a later commit does not change that tag.
+
+## Prepare v0.2.0
+
+The planned collection release adds Aster and Fern. Both are new since the
+`v0.1.2` baseline. Bluebell, Foxglove, Iris, Mariposa, and Woodruff receive
+version-only updates. All seven themes declare version `0.2.0`.
+
+There is no collection version file to update. The signed `v0.2.0` tag sets
+the collection version and must match all theme versions.
+Run `mise run check` before committing and tagging.
 
 ## Publish a prerelease
 
@@ -45,15 +59,14 @@ push a signed prerelease tag:
 
 ```sh
 git push origin trunk
-git tag -s v0.1.0-pre.0 -m "Release v0.1.0-pre.0"
-git push origin v0.1.0-pre.0
+git tag -s v0.2.0-pre.0 -m "Release v0.2.0-pre.0"
+git push origin v0.2.0-pre.0
 ```
 
 The [Release workflow](../.github/workflows/release.yml) runs the checks,
 validates versions, creates one ZIP archive per theme and a `checksums.txt`
 file, signs each asset with keyless Cosign, verifies the signatures, and
-publishes a GitHub prerelease. The first release includes Bluebell,
-Foxglove, Iris, Mariposa, and Woodruff.
+publishes a GitHub prerelease containing every theme under `themes/`.
 
 Tag-triggered runs publish automatically once the checks and signature
 verification pass. No manual draft publication is required.
@@ -80,8 +93,8 @@ After validating the prerelease, sign off the final release with a second
 signed tag on the same commit, even if your branch has moved:
 
 ```sh
-git tag -s v0.1.0 'v0.1.0-pre.0^{commit}' -m "Release v0.1.0"
-git push origin v0.1.0
+git tag -s v0.2.0 'v0.2.0-pre.0^{commit}' -m "Release v0.2.0"
+git push origin v0.2.0
 ```
 
 This publishes a separate final release and leaves the prerelease
@@ -120,7 +133,7 @@ Install [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/)
 3.x and the GitHub CLI. Download and verify Foxglove's final release archive:
 
 ```sh
-tag=v0.1.0
+tag=v0.2.0
 asset=foxglove.zip
 gh release download "$tag" --repo cozybadgerde/cress-themes \
   --pattern "$asset" --pattern "$asset.sigstore.json"

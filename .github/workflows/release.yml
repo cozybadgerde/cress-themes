@@ -59,6 +59,8 @@ jobs:
             echo "Invalid SemVer release tag: $RELEASE_TAG" >&2
             exit 1
           fi
+          release_version=${RELEASE_TAG#v}
+          release_version=${release_version%%[-+]*}
           previous=
           previous_key=null
           # Only lower versions reachable from this commit can be a baseline.
@@ -91,22 +93,15 @@ jobs:
           for theme in "$work"/themes/*/; do
             name=$(basename "$theme")
             version=$(jq -er '.version | strings' "$theme/theme.json")
-            key=$(version_key "$version") || {
-              echo "Invalid theme version: $name ($version)" >&2
+            if [[ "$version" != "$release_version" ]]; then
+              echo "$name has theme version $version; expected $release_version for $RELEASE_TAG" >&2
               exit 1
-            }
+            fi
             status=Added
             if [[ -n "$previous" ]] && git cat-file -e "$previous:themes/$name/theme.json" 2>/dev/null; then
-              old_version=$(git show "$previous:themes/$name/theme.json" | jq -er '.version | strings')
-              old_key=$(version_key "$old_version")
               status=Unchanged
               if ! git diff --quiet "$previous" HEAD -- "themes/$name"; then
                 status=Changed
-                if ! jq -en --argjson current "$key" --argjson previous "$old_key" \
-                  '$current > $previous' >/dev/null; then
-                  echo "$name changed since $previous; increase its theme.json version ($old_version)" >&2
-                  exit 1
-                fi
               fi
             fi
             printf '| %s | %s | %s |\n' "$name" "$version" "$status" >> release-notes.txt

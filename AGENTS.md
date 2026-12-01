@@ -87,8 +87,8 @@ archive per theme.
   templates.
 - Reference package assets through Cress helpers such as
   `{{asset "site.css"}}`; keep theme CSS and assets in `public/`.
-- Keep `theme.json` compatibility values accurate. A theme change requires a
-  higher theme SemVer in `theme.json`; leave unchanged theme versions alone.
+- Keep `theme.json` compatibility values accurate. All theme versions track
+  the collection release version; do not bump themes during unreleased work.
 - Preview every page type in both wide and narrow viewports: landing, list
   with and without images, ordinary article, tour, and 404.
 - Preserve keyboard access, skip navigation, image alternatives, figure
@@ -96,13 +96,15 @@ archive per theme.
 
 ## Release conventions
 
-Collection tags use SemVer such as `v0.1.0` or `v0.1.0-pre.0`. Collection
-versions and individual theme versions are independent.
+Collection tags use SemVer such as `v0.2.0` or `v0.2.0-pre.0`. Before every
+release, set every theme's `theme.json` version to the collection's
+major.minor.patch version, including themes whose content has not changed.
+Prerelease tags and build metadata use the same target final theme version,
+so a prerelease can be promoted on the same commit.
 
-Before a release, compare changed theme directories with the applicable
-previous collection tag and bump only themes whose directories changed. The
-release workflow rejects a changed theme that does not have a higher version
-in `theme.json`.
+Compare theme directories with the applicable previous collection tag to
+describe changes. The release workflow rejects any theme whose version does
+not match the collection's major.minor.patch version.
 
 Published archives contain one complete theme directory and the BSD license;
 they must contain real files rather than symlinks. Update a theme by replacing

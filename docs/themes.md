@@ -13,7 +13,7 @@ Headlines use the heaviest system font weight. Page titles and list entries
 without images sit on solid magenta or ink blocks. List pages lead with one
 full-width entry above a grid.
 
-Version 0.1.0. Details are in the [Foxglove README](../themes/foxglove/README.md).
+Version 0.2.0. Details are in the [Foxglove README](../themes/foxglove/README.md).
 
 ## Bluebell
 
@@ -24,7 +24,7 @@ sits on frosted glass panels over color fields made from the brand color. It
 follows the visitor's light or dark setting. List pages show an even grid of
 cards.
 
-Version 0.1.0. Details are in the [Bluebell README](../themes/bluebell/README.md).
+Version 0.2.0. Details are in the [Bluebell README](../themes/bluebell/README.md).
 
 ## Mariposa
 
@@ -35,7 +35,7 @@ serif system fonts on off-white newsprint, with heavy and thin rules between
 sections. Landing pages stack their text in a single reading column, with
 wider section headings and tables. Tables suit menus and price lists.
 
-Version 0.1.0. Details are in the [Mariposa README](../themes/mariposa/README.md).
+Version 0.2.0. Details are in the [Mariposa README](../themes/mariposa/README.md).
 
 ## Iris
 
@@ -46,7 +46,7 @@ Landing pages use oversized condensed lettering and acid-yellow fields above
 black portfolio sections. Image scales vary without cropping, and project
 pages keep longer text on light reading sheets. Anton is bundled locally.
 
-Version 0.1.0. Details are in the [Iris README](../themes/iris/README.md).
+Version 0.2.0. Details are in the [Iris README](../themes/iris/README.md).
 
 The preview uses a CC0 urban photograph by
 [Fons Heijnsbroek](https://commons.wikimedia.org/?curid=179977216).
@@ -60,7 +60,7 @@ headings sit on linen paper, the menu floats as a frosted pill, and images,
 code, and list cards have rounded double frames. Landing pages open with a
 full-width hero and a frosted title card.
 
-Version 0.1.0. Details are in the [Woodruff README](../themes/woodruff/README.md).
+Version 0.2.0. Details are in the [Woodruff README](../themes/woodruff/README.md).
 
 ## Aster
 
@@ -84,4 +84,4 @@ navigation stays in a stationary sidebar on wide screens and a native disclosure
 on phones. A sans-serif reading column keeps code blocks and wide tables
 contained. Fern has no JavaScript or generated table of contents.
 
-Version 0.4.0. Details are in the [Fern README](../themes/fern/README.md).
+Version 0.2.0. Details are in the [Fern README](../themes/fern/README.md).

@@ -43,7 +43,7 @@ The `latest` URL becomes available after the first final release is published.
 For prereleases or older versions, download from the
 [releases page](https://github.com/cozybadgerde/cress-themes/releases).
 
-Collection releases and individual themes have independent versions.
+All themes share the collection release version, including unchanged themes.
 Cress compatibility comes from each theme's `theme.json`, not the collection
 version. The [release guide](docs/RELEASE.md) explains versioning and
 signature verification.
