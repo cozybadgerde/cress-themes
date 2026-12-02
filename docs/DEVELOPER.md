@@ -6,6 +6,34 @@ structure, templates, and settings, follow the
 
 Run the commands below from the repository root.
 
+## Create a theme
+
+Create the theme files with Cress:
+
+```sh
+cress theme init my-theme
+```
+
+Replace `my-theme` with an unused theme name. The command creates
+`themes/my-theme/` with `theme.json`, the standard templates, `public/site.css`,
+and English labels in `locales/en.toml`.
+
+Adapt the scaffold to this collection:
+
+- Review `theme.json`. Keep its name equal to the folder name, set its version
+  to match the other themes, and declare the supported Cress versions.
+- Add `locales/de.toml` with German translations. Keep label keys in sync
+  between both languages and render UI labels through `{{label "key"}}`.
+- Keep each theme self-contained, including its templates and public assets.
+- Add a theme README describing page layouts, image handling, colors, any
+  custom settings, and bundled asset licenses.
+
+Follow [Preview a theme](#preview-a-theme), replacing `foxglove` with your
+theme's name. Check it in English and German. Add a
+[comparable screenshot](#comparable-screenshots) under `docs/assets/` and an
+entry in the [themes overview](THEMES.md), linking to the theme's README.
+Run the [repository checks](#run-the-checks) before submitting the theme.
+
 ## Preview a theme
 
 To try a theme from this repository, create a test site and copy the theme
@@ -33,15 +61,15 @@ every theme. Keep its title, navigation, logo, content, and static assets
 identical. Enable `[site.image]` with `src = "/images/placeholder.svg"`
 and copy `content/index.assets/placeholder.svg` to
 `static/images/placeholder.svg`.
-Use generic alternative text and a placeholder caption. Change only the
-selected theme name between sites; do not enable theme-specific settings.
+Use generic alternative text and a placeholder caption. Leave `[theme.custom]`
+empty and change only the selected theme name between sites.
 
 Capture the landing page at 1440 by 900 CSS pixels, with a device scale
 factor of 1, English locale, light color scheme, and reduced motion.
-Wait for local fonts and images to finish loading, return to the top, and
-capture the viewport rather than the full page. Save WebP at quality 80 to
-`docs/assets/<theme>.webp`. Use a 390 by 900 viewport for the corresponding
-mobile review, but keep those review images under `tmp/`.
+Wait for local fonts and images to finish loading, then return to the top.
+Capture a single viewport and save it as WebP at quality 80 to
+`docs/assets/<theme>.webp`. Use a 390 by 900 viewport for mobile review and
+save those images under `tmp/`.
 
 The fixtures and capture settings stay the same; each theme keeps its own
 layout. Update screenshot descriptions and remove obsolete photo credits
