@@ -12,10 +12,10 @@ supported Cress major and minimum version in `theme.json`; the checks build
 all themes against the Cress version pinned in `mise.toml`.
 
 Use a collection minor release for a new theme or a visible theme change,
-and a patch release for fixes only. A 0.x release does not promise a stable
-1.0 API. Every theme's `theme.json` uses the collection's major.minor.patch
-version, including themes whose content has not changed. Update all themes
-together when preparing a release, not during unreleased iterations.
+and a patch release for fixes only. Theme APIs may change during 0.x releases.
+Every theme's `theme.json` uses the collection's major.minor.patch version,
+including themes whose content has not changed. Keep theme versions unchanged
+during development and update them together when preparing a release.
 Describe breaking theme changes in the release notes.
 
 The workflow accepts full SemVer, including prerelease identifiers and
@@ -39,13 +39,13 @@ git diff --stat v0.1.2 -- themes/
 
 Replace `v0.1.2` with the applicable baseline. Set the version in every
 theme's `theme.json` to the target release version. Commit these changes before
-creating the tag. A failed release run still leaves its pushed tag pointing
-at the old commit; a version bump in a later commit does not change that tag.
+creating the tag. A pushed tag keeps pointing to its original commit after a
+failed release run, even when later commits change the theme versions.
 
 ## Prepare a release
 
-There is no collection version file to update. The signed release tag sets
-the collection version and must match all theme versions.
+The signed release tag sets the collection version and must match all theme
+versions.
 Run `mise run check` before committing and tagging.
 
 ## Publish a prerelease
@@ -66,12 +66,11 @@ file, signs each asset with keyless Cosign, verifies the signatures, and
 publishes a GitHub prerelease containing every theme under `themes/`.
 
 Tag-triggered runs publish automatically once the checks and signature
-verification pass. No manual draft publication is required.
+verification pass.
 
 Each asset has an accompanying `.sigstore.json` verification bundle.
-Signatures identify the workflow and tag through GitHub Actions, rather
-than a maintainer's personal signing key. Signing records are public in
-Sigstore's transparency log.
+Signatures identify the workflow and tag through GitHub Actions. Signing
+records are public in Sigstore's transparency log.
 
 ### Check the published release
 
@@ -95,10 +94,9 @@ git push origin v0.2.0
 ```
 
 This publishes a separate final release and leaves the prerelease
-available. Runs are scoped to tags, not commits, so both tags trigger a
-release. No theme version bump is needed when promoting the same commit.
-Theme contents and versions stay the same; signatures identify the new tag.
-Push each tag explicitly rather than all local tags.
+available. Each tag triggers its own release run. Theme contents and versions
+stay the same when promoting the same commit; signatures identify the new tag.
+Push each release tag explicitly.
 
 Only tags with a prerelease suffix before any build metadata are marked as
 prereleases, and they are never marked as latest. Final releases are
@@ -113,7 +111,7 @@ The workflow packages committed files from the tagged commit using `zip`,
 then generates `checksums.txt` with `sha256sum`.
 
 For installation, extract one archive into your site's `themes/` folder.
-When updating, replace the whole theme folder rather than merging files.
+When updating, replace the whole installed theme folder.
 Published final releases support stable download links such as:
 
 ```text
@@ -121,8 +119,8 @@ https://github.com/cozybadgerde/cress-themes/releases/latest/download/foxglove.z
 ```
 
 Use a specific release's download link to pin a collection version.
-GitHub's automatic source archives contain the repository, not a single
-installable theme package.
+GitHub's automatic source archives contain the whole repository. Use the
+per-theme ZIP assets for installation.
 
 ## Verify a release asset
 

@@ -18,7 +18,7 @@ labels. See its `theme.json` for Cress compatibility and the
 | [Fern](#fern) | Documentation, manuals, and game guides | Stationary desktop navigation and a compact reading layout. |
 
 All themes provide landing, list, ordinary, and not-found pages. The sections
-below highlight their differences. Each links to the theme's README for page
+below describe their differences. Each links to the theme's README for page
 behavior, image handling, colors, and settings.
 
 Every screenshot uses the same default Cress scaffold, generic placeholder
@@ -85,8 +85,8 @@ pages keep longer text on light reading sheets. Anton is bundled locally.
 
 Project lists keep titles, dates, and captions visible without hovering.
 The yellow poster color stays fixed; the brand color only changes links on
-light reading sheets. Build the landing portfolio with selected images and
-project links rather than an automatically collected gallery.
+light reading sheets. Add selected images and project links to the landing
+page's Markdown content.
 
 Read the [Iris README](../themes/iris/README.md) for portfolio setup, image
 behavior, and color customization.
@@ -132,11 +132,10 @@ Navigation stays in a stationary sidebar on wide screens and a native
 disclosure on phones. A sans-serif reading column keeps code blocks and wide
 tables contained.
 
-The home page uses the same compact reading layout as ordinary pages rather
-than a marketing hero. Main navigation is an explicitly ordered list of
-links, not an automatic page tree. Images keep their proportions, and wide
-code or tables scroll within the reading column. Fern has no JavaScript,
-search, or generated table of contents.
+The home page uses the same compact reading layout as ordinary pages.
+Configure the navigation links and their order in `cress.toml`. Images keep
+their proportions, and wide code or tables scroll within the reading column.
+Fern has no JavaScript, search, or generated table of contents.
 
 Read the [Fern README](../themes/fern/README.md) for navigation setup,
 content behavior, and syntax highlighting.
