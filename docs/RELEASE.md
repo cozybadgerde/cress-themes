@@ -2,6 +2,7 @@
 
 Run the commands below from the repository root. The
 [developer guide](DEVELOPER.md) covers previewing themes and running checks.
+The tags in this guide are examples; replace them with your release tags.
 
 ## Versioning
 
@@ -41,13 +42,9 @@ theme's `theme.json` to the target release version. Commit these changes before
 creating the tag. A failed release run still leaves its pushed tag pointing
 at the old commit; a version bump in a later commit does not change that tag.
 
-## Prepare v0.2.0
+## Prepare a release
 
-The planned collection release adds Aster and Fern. Both are new since the
-`v0.1.2` baseline. Bluebell, Foxglove, Iris, Mariposa, and Woodruff receive
-version-only updates. All seven themes declare version `0.2.0`.
-
-There is no collection version file to update. The signed `v0.2.0` tag sets
+There is no collection version file to update. The signed release tag sets
 the collection version and must match all theme versions.
 Run `mise run check` before committing and tagging.
 

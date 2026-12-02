@@ -9,8 +9,8 @@ mise run check
 ```
 
 `mise run check` is the CI-equivalent check. It runs Markdown linting,
-spelling, TOML format and syntax checks, and builds every theme with Cress
-1.0.0 in English and German. Format TOML files with:
+spelling, TOML format and syntax checks, and builds every theme in English
+and German with the Cress version pinned in `mise.toml`. Format TOML files with:
 
 ```sh
 mise run fmt
@@ -70,7 +70,7 @@ Every theme package contains:
 - `README.md`: theme-specific pages, images, colors, and settings.
 
 The repository has no application or build source outside the theme packages.
-The shared `mise.toml` pins Cress 1.0.0 and the lint tools, defines all
+The shared `mise.toml` pins Cress and the lint tools, defines all
 CI checks, and is the source of truth for validation commands. GitHub Actions
 run `mise run check`; the release workflow also packages and signs one ZIP
 archive per theme.

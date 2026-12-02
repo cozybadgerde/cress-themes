@@ -28,10 +28,11 @@ wide windows and keyboard focus.
 
 ## Comparable screenshots
 
-Use the Cress 1.0.0 default scaffold for every theme. Keep its title,
-navigation, logo, content, and static assets identical. Enable `[site.image]`
-with `src = "/images/placeholder.svg"` and copy
-`content/index.assets/placeholder.svg` to `static/images/placeholder.svg`.
+Use the default scaffold from the Cress version pinned in `mise.toml` for
+every theme. Keep its title, navigation, logo, content, and static assets
+identical. Enable `[site.image]` with `src = "/images/placeholder.svg"`
+and copy `content/index.assets/placeholder.svg` to
+`static/images/placeholder.svg`.
 Use generic alternative text and a placeholder caption. Change only the
 selected theme name between sites; do not enable theme-specific settings.
 
@@ -54,8 +55,8 @@ Before sending a change, run the checks with [mise](https://mise.jdx.dev/):
 mise run check
 ```
 
-They lint Markdown, check spelling and TOML, and build every theme with
-Cress 1.0.0 in English and German. CI runs the same checks. Format TOML files
-with `mise run fmt`.
+They lint Markdown, check spelling and TOML, and build every theme in English
+and German with the Cress version pinned in `mise.toml`. CI runs the same
+checks. Format TOML files with `mise run fmt`.
 
 The [release guide](RELEASE.md) covers packaging, signing, and publishing.
