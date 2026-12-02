@@ -33,6 +33,7 @@ a:hover { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 main:focus-visible { outline: none; }
 .skip-link { position: absolute; top: 1rem; left: 1rem; padding: .75rem 1rem; background: var(--ink); color: var(--paper); z-index: 2; }
+.skip-link:hover { color: var(--paper); }
 .skip-link:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 img { max-width: 100%; height: auto; }
 main { container-type: inline-size; padding-bottom: clamp(3rem, 8vw, 5rem); }
