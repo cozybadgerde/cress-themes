@@ -1,8 +1,25 @@
 # Themes overview
 
-Cozy Badger maintains these themes for Cress. Each includes English and
-German labels. See each theme's `theme.json` for Cress compatibility and the
-[README](../README.md#install-a-theme) for installation.
+Compare the themes below by the content you publish and the layout you
+prefer. Each theme is a standalone Cress package with English and German
+labels. See its `theme.json` for Cress compatibility and the
+[collection README](../README.md#install-a-theme) for installation.
+
+## Choose a theme
+
+| Theme | Choose it for | Main distinction |
+|-------|---------------|------------------|
+| [Foxglove](#foxglove) | Articles, newsletters, and publications | Magazine layout with a full-width lead entry and an editorial grid. |
+| [Bluebell](#bluebell) | Business, product, and personal sites | Rounded glass panels with automatic light and dark appearance. |
+| [Mariposa](#mariposa) | Menus, opening hours, and local news | Serif broadsheet with ruled tables and columns. |
+| [Iris](#iris) | Photography, artwork, and project portfolios | Poster typography and uncropped images at different scales. |
+| [Woodruff](#woodruff) | Small software and product companies | Forest colors, a full-width hero, and a frosted title card. |
+| [Aster](#aster) | One product and its story | Image-led landing page with an optional primary action. |
+| [Fern](#fern) | Documentation, manuals, and game guides | Stationary desktop navigation and a compact reading layout. |
+
+All themes provide landing, list, ordinary, and not-found pages. The sections
+below highlight their differences. Each links to the theme's README for page
+behavior, image handling, colors, and settings.
 
 Every screenshot uses the same default Cress scaffold, generic placeholder
 images, and a 1440 by 900 viewport in light mode. Only the selected theme
@@ -18,7 +35,12 @@ Headlines use the heaviest system font weight. Page titles and list entries
 without images sit on solid magenta or ink blocks. List pages lead with one
 full-width entry above a grid.
 
-Details are in the [Foxglove README](../themes/foxglove/README.md).
+It works with an article archive that mixes entries with and without images.
+Title images use fixed crops, while images inside articles retain their
+original proportions. Large pull quotes suit short, quotable passages.
+
+Read the [Foxglove README](../themes/foxglove/README.md) for page layouts,
+image crops, and brand-color settings.
 
 ## Bluebell
 
@@ -29,7 +51,12 @@ sits on frosted glass panels over color fields made from the brand color. It
 follows the visitor's light or dark setting. List pages show an even grid of
 cards.
 
-Details are in the [Bluebell README](../themes/bluebell/README.md).
+Title images are cropped to fit their frames. Panels become solid when
+background blur is unavailable or reduced transparency is requested. The
+brand color shapes the background fields as well as links and buttons.
+
+Read the [Bluebell README](../themes/bluebell/README.md) for image settings,
+logo requirements, and accessibility fallbacks.
 
 ## Mariposa
 
@@ -40,7 +67,12 @@ serif system fonts on off-white newsprint, with heavy and thin rules between
 sections. Landing pages stack their text in a single reading column, with
 wider section headings and tables. Tables suit menus and price lists.
 
-Details are in the [Mariposa README](../themes/mariposa/README.md).
+List pages start with one full-width entry, then use ruled columns. This
+suits businesses mixing practical information with short updates. Title
+images are cropped; images inside the text retain their proportions.
+
+Read the [Mariposa README](../themes/mariposa/README.md) for page layouts,
+table styling, and image settings.
 
 ## Iris
 
@@ -51,7 +83,13 @@ Landing pages use oversized condensed lettering and acid-yellow fields above
 black portfolio sections. Image scales vary without cropping, and project
 pages keep longer text on light reading sheets. Anton is bundled locally.
 
-Details are in the [Iris README](../themes/iris/README.md).
+Project lists keep titles, dates, and captions visible without hovering.
+The yellow poster color stays fixed; the brand color only changes links on
+light reading sheets. Build the landing portfolio with selected images and
+project links rather than an automatically collected gallery.
+
+Read the [Iris README](../themes/iris/README.md) for portfolio setup, image
+behavior, and color customization.
 
 ## Woodruff
 
@@ -62,25 +100,43 @@ headings sit on linen paper, the menu floats as a frosted pill, and images,
 code, and list cards have rounded double frames. Landing pages open with a
 full-width hero and a frosted title card.
 
-Details are in the [Woodruff README](../themes/woodruff/README.md).
+The theme has a light appearance only. Prefer calm product imagery behind
+the frosted card; landing images fill their frame and may be cropped. Set a
+landing-page excerpt to give the title card supporting text.
+
+Read the [Woodruff README](../themes/woodruff/README.md) for hero content,
+image settings, and brand-color behavior.
 
 ## Aster
 
 ![Aster scaffold landing page: a large generic placeholder image behind an oversized title card.](assets/aster.webp)
 
-An editorial theme for a single product. A large opening image leads into a
-product story with room for photographs, captions, and a link to an external
-shop, subscription, store overview, or contact page.
+An editorial theme for presenting one product, from physical goods to an
+app. A large opening image leads into a product story with room for
+photographs and captions. Sans-serif text and a reading column support
+longer explanations.
 
-Details are in the [Aster README](../themes/aster/README.md).
+Navigation stays at the top while scrolling. An optional landing action can
+link to a shop, subscription, or contact page. The landing hero may crop its
+image; ordinary-page images keep their original proportions.
+
+Read the [Aster README](../themes/aster/README.md) for the landing action,
+logo support, and image settings.
 
 ## Fern
 
 ![Fern scaffold landing page: stationary sidebar navigation beside the default title, placeholder image, and introduction.](assets/fern.webp)
 
-A documentation theme for small projects, manuals, and game guides. Main
-navigation stays in a stationary sidebar on wide screens and a native disclosure
-on phones. A sans-serif reading column keeps code blocks and wide tables
-contained. Fern has no JavaScript or generated table of contents.
+A documentation theme for small projects, manuals, and game guides.
+Navigation stays in a stationary sidebar on wide screens and a native
+disclosure on phones. A sans-serif reading column keeps code blocks and wide
+tables contained.
 
-Details are in the [Fern README](../themes/fern/README.md).
+The home page uses the same compact reading layout as ordinary pages rather
+than a marketing hero. Main navigation is an explicitly ordered list of
+links, not an automatic page tree. Images keep their proportions, and wide
+code or tables scroll within the reading column. Fern has no JavaScript,
+search, or generated table of contents.
+
+Read the [Fern README](../themes/fern/README.md) for navigation setup,
+content behavior, and syntax highlighting.
