@@ -4,8 +4,12 @@ Iris is an image-first portfolio theme for Cress. It suits photographers,
 artists, and tattoo studios. Pages use street-poster typography, acid-yellow
 fields, black ink sections, and tightly grouped images at different scales.
 
-It requires Cress 1.x, from 1.0.0. Installation is described in the
+It requires Cress 1.x, from 1.1.0. Installation is described in the
 [collection README](../../README.md#install-a-theme).
+
+Local heading and body fonts, ordered custom stylesheets, and trusted HTML
+snippets use the standard [Cress customization settings](../../README.md#customize-a-theme).
+Without overrides, the theme keeps its default typography and styles.
 
 ## Pages
 
@@ -30,9 +34,9 @@ Create ordinary pages in a section such as `work/`. Give each page an
 to collect the projects. Link to its published URL, `/work/list/`, in the
 site navigation.
 
-A landing page cannot automatically collect projects in Cress 1.0.0. Add
-your chosen images and project links to its Markdown content instead. Use
-image captions for materials, dates, credits, and project links.
+Iris's landing page does not automatically collect projects. Add your chosen
+images and project links to its Markdown content instead. Use image captions
+for materials, dates, credits, and project links.
 
 ## Color and typography
 

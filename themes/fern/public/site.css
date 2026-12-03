@@ -14,7 +14,7 @@
 
 * { box-sizing: border-box; }
 html { background: var(--paper); -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
-body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; color: var(--ink); font: 1rem/1.75 var(--sans); overflow-wrap: anywhere; }
+body { display: flex; flex-direction: column; min-height: 100vh; margin: 0; color: var(--ink); font: 1rem/1.75 var(--brand-font-body, var(--sans)), var(--sans); overflow-wrap: anywhere; }
 ::selection { color: #fff; background: var(--accent); }
 a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: .075em; }
 a:hover { text-decoration-thickness: .14em; }
@@ -26,7 +26,7 @@ figure { margin: 0; }
 .skip-link:not(:focus) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .site-header { flex-shrink: 0; width: 100%; padding: 1rem var(--gutter); border-bottom: 1px solid var(--line); }
-.identity { display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; color: var(--ink); font-size: 1.0625rem; font-weight: 650; line-height: 1.4; text-decoration: none; }
+.identity { display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; color: var(--ink); font-family: var(--brand-font-heading, var(--sans)), var(--sans); font-size: 1.0625rem; font-weight: 650; line-height: 1.4; text-decoration: none; }
 .identity:hover { text-decoration: underline; }
 .logo { flex-shrink: 0; width: 2rem; height: 2rem; object-fit: contain; }
 .mobile-navigation { margin-top: .75rem; border-top: 1px solid var(--line); }
@@ -46,7 +46,7 @@ nav ul { margin: 0; padding: 0; list-style: none; }
 main { flex: 1; min-width: 0; width: 100%; padding: 2.5rem var(--gutter) 5rem; }
 .page-head, .title-image, .entries, .pagination, .prose > * { max-width: var(--measure); margin-inline: auto; }
 .page-head { margin-bottom: 2rem; }
-h1, h2, h3, h4, h5, h6 { color: var(--ink); font-weight: 650; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+h1, h2, h3, h4, h5, h6 { color: var(--ink); font-family: var(--brand-font-heading, var(--sans)), var(--sans); font-weight: 650; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
 h1 { margin: 0; font-size: 2.5rem; }
 .standfirst { margin: 1rem 0 0; color: var(--muted); font-size: 1.125rem; line-height: 1.6; }
 .dates { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .875rem 0 0; color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }

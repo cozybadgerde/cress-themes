@@ -4,8 +4,12 @@ Foxglove is a magazine theme for Cress. It suits newsletters, small
 publications, and businesses that publish long articles. Headlines use a
 heavy weight at large sizes, and page titles sit on solid color blocks.
 
-It requires Cress 1.x, from 1.0.0. Installation is described in the
+It requires Cress 1.x, from 1.1.0. Installation is described in the
 [collection README](../../README.md#install-a-theme).
+
+Local heading and body fonts, ordered custom stylesheets, and trusted HTML
+snippets use the standard [Cress customization settings](../../README.md#customize-a-theme).
+Without overrides, the theme keeps its default typography and styles.
 
 ## Pages
 

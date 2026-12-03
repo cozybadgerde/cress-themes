@@ -96,11 +96,18 @@ archive per theme.
 
 ## Release conventions
 
-Collection tags use SemVer such as `v0.2.0` or `v0.2.0-pre.0`. Before every
+Starting with 1.1.0, collection major/minor versions follow the targeted Cress
+release line. Theme fixes may ship as separate patch releases; manifests
+remain the source of truth for compatibility.
+
+Collection tags use SemVer such as `v1.1.0` or `v1.1.0-pre.0`. Before every
 release, set every theme's `theme.json` version to the collection's
 major.minor.patch version, including themes whose content has not changed.
 Prerelease tags and build metadata use the same target final theme version,
 so a prerelease can be promoted on the same commit.
+
+Follow the release guide's local, CI, and published-asset sign-off gates.
+Local package tests do not replace verification of the signed prerelease.
 
 Compare theme directories with the applicable previous collection tag to
 describe changes. The release workflow rejects any theme whose version does

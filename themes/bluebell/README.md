@@ -5,8 +5,12 @@ products, and personal sites. Content sits on frosted, translucent panels
 that scroll over fixed color fields made from the brand color. It follows
 the visitor's light or dark setting.
 
-It requires Cress 1.x, from 1.0.0. Installation is described in the
+It requires Cress 1.x, from 1.1.0. Installation is described in the
 [collection README](../../README.md#install-a-theme).
+
+Local heading and body fonts, ordered custom stylesheets, and trusted HTML
+snippets use the standard [Cress customization settings](../../README.md#customize-a-theme).
+Without overrides, the theme keeps its default typography and styles.
 
 ## Pages
 

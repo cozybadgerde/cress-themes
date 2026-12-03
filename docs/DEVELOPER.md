@@ -84,7 +84,22 @@ mise run check
 ```
 
 They lint Markdown, check spelling and TOML, and build every theme in English
-and German with the Cress version pinned in `mise.toml`. CI runs the same
-checks. Format TOML files with `mise run fmt`.
+and German with the Cress version pinned in `mise.toml`. Theme builds cover
+the default scaffold plus heading-only, body-only, and paired font settings.
+Each customization build uses a deployment prefix, two ordered stylesheets,
+and two snippets in each document position. Cress checks stylesheet and
+snippet placement on every rendered page, including the 404 page. Additional
+checks verify font declarations and unchanged published CSS and font files.
+
+Font fixtures check publishing and template wiring, not browser decoding.
+For visual checks, use real WOFF2 fonts and inspect heading/body separation,
+fallbacks, code typography, and narrow layouts. Keep each theme's default
+appearance unchanged when no customizations are configured.
+
+Preview omits snippets unless started with `--include-snippets`. Only enable
+them when you intend to run their trusted HTML in visitors' browsers. See the
+[customization guide](../README.md#customize-a-theme) for configuration.
+
+CI runs the same checks. Format TOML files with `mise run fmt`.
 
 The [release guide](RELEASE.md) covers packaging, signing, and publishing.

@@ -23,7 +23,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 1rem/1.6 var(--sans);
+  font: 1rem/1.6 var(--brand-font-body, var(--sans)), var(--sans);
   overflow-wrap: anywhere;
 }
 ::selection { background: var(--accent); color: var(--on-accent); }
@@ -36,13 +36,13 @@ main:focus-visible { outline: none; }
 img { max-width: 100%; height: auto; }
 main { container-type: inline-size; padding-bottom: clamp(3rem, 8vw, 6rem); }
 
-h1, h2, h3, h4, h5, h6 { font-weight: 900; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--brand-font-heading, var(--sans)), var(--sans); font-weight: 900; line-height: 1.05; letter-spacing: -.03em; text-wrap: balance; }
 h1 { margin: 0; font-size: clamp(2.5rem, 7vw, 5rem); line-height: .95; letter-spacing: -.035em; }
 
 /* Masthead: the site title as a wordmark above a ruled navigation bar. */
 .masthead { padding: clamp(1.5rem, 4vw, 2.5rem) var(--frame) 0; }
 .identity { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: .75rem; color: var(--ink); text-decoration: none; }
-.site-title { min-width: 0; font-size: clamp(2rem, 6.5vw, 4.25rem); font-weight: 900; line-height: .95; letter-spacing: -.04em; }
+.site-title { min-width: 0; font-family: var(--brand-font-heading, var(--sans)), var(--sans); font-size: clamp(2rem, 6.5vw, 4.25rem); font-weight: 900; line-height: .95; letter-spacing: -.04em; }
 .logo { width: clamp(2.75rem, 5vw, 3.75rem); height: clamp(2.75rem, 5vw, 3.75rem); flex-shrink: 0; object-fit: contain; }
 .main-nav { margin-top: clamp(1rem, 3vw, 1.75rem); border-top: var(--rule); border-bottom: 1px solid var(--ink); }
 nav ul { display: flex; flex-wrap: wrap; gap: 0 .25rem; margin: 0; padding: 0; list-style: none; }
@@ -190,7 +190,7 @@ th { border-bottom-width: 3px; font-size: .75rem; letter-spacing: .08em; text-tr
 
 /* 404 */
 .not-found .cover { padding-top: clamp(1.5rem, 5vw, 3rem); }
-.not-found-code { margin: 0 0 1rem; font-size: clamp(6rem, 24vw, 14rem); font-weight: 900; line-height: .8; letter-spacing: -.04em; }
+.not-found-code { margin: 0 0 1rem; font-family: var(--brand-font-heading, var(--sans)), var(--sans); font-size: clamp(6rem, 24vw, 14rem); font-weight: 900; line-height: .8; letter-spacing: -.04em; }
 
 .site-footer { padding: clamp(2rem, 5vw, 3rem) var(--frame); background: var(--ink); color: var(--paper); font-size: .875rem; }
 .site-footer nav ul { margin-inline: -.75rem; }

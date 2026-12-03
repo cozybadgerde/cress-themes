@@ -20,6 +20,14 @@
   {{with .Site.Brand.Color}}<meta name="theme-color" content="{{.}}">{{end}}
   <link rel="stylesheet" href="{{asset "site.css"}}">
   {{with .Site.Brand.Color}}<style>:root { --accent: {{.}}; }</style>{{end}}
+  {{if or .Site.Brand.Fonts.Heading .Site.Brand.Fonts.Body}}
+  <style>
+    {{with .Site.Brand.Fonts.Heading}}@font-face { font-family: "CressHeading"; src: url("{{.}}") format("woff2"); font-display: swap; font-weight: 100 900; } :root { --brand-font-heading: "CressHeading"; }{{end}}
+    {{with .Site.Brand.Fonts.Body}}@font-face { font-family: "CressBody"; src: url("{{.}}") format("woff2"); font-display: swap; font-weight: 100 900; } :root { --brand-font-body: "CressBody"; }{{end}}
+  </style>
+  {{end}}
+  {{range .Site.Stylesheets}}<link rel="stylesheet" href="{{.}}">{{end}}
+  {{range .Site.Snippets.Head}}{{.}}{{end}}
 </head>
 <body>
   <a class="skip-link" href="#main">{{label "skip"}}</a>
@@ -76,6 +84,7 @@
     {{with .Site.Copyright}}<p>{{.}}</p>{{end}}
   </footer>
   {{end}}
+  {{range .Site.Snippets.BodyEnd}}{{.}}{{end}}
 </body>
 </html>
 {{end}}

@@ -22,6 +22,14 @@
   <link rel="stylesheet" href="{{asset "site.css"}}">
   {{if .Site.Syntax.Highlight}}<link rel="stylesheet" href="{{asset "highlight.css"}}">{{end}}
   {{with .Site.Brand.Color}}<style>:root { --accent: {{.}}; }</style>{{end}}
+  {{if or .Site.Brand.Fonts.Heading .Site.Brand.Fonts.Body}}
+  <style>
+    {{with .Site.Brand.Fonts.Heading}}@font-face { font-family: "CressHeading"; src: url("{{.}}") format("woff2"); font-display: swap; font-weight: 100 900; } :root { --brand-font-heading: "CressHeading"; }{{end}}
+    {{with .Site.Brand.Fonts.Body}}@font-face { font-family: "CressBody"; src: url("{{.}}") format("woff2"); font-display: swap; font-weight: 100 900; } :root { --brand-font-body: "CressBody"; }{{end}}
+  </style>
+  {{end}}
+  {{range .Site.Stylesheets}}<link rel="stylesheet" href="{{.}}">{{end}}
+  {{range .Site.Snippets.Head}}{{.}}{{end}}
 </head>
 <body>
   <a class="skip-link" href="#main">{{label "skip"}}</a>
@@ -103,6 +111,7 @@
   {{end}}
     </div>
   </div>
+  {{range .Site.Snippets.BodyEnd}}{{.}}{{end}}
 </body>
 </html>
 {{end}}

@@ -1,5 +1,5 @@
 [tools]
-"github:cozybadgerde/cress" = "1.0.0"
+"github:cozybadgerde/cress" = "1.1.0"
 "github:shinagawa-web/gomarklint" = "3.3.2"
 typos = "1.52.1"
 taplo = "0.10.0"
@@ -31,7 +31,7 @@ description = "Validate TOML syntax"
 run = "taplo check"
 
 [tasks."check:themes"]
-description = "Build every theme with the scaffold site in English and German"
+description = "Build every theme in English and German, including Cress customization"
 run = """
 set -eu
 work=$(mktemp -d)
@@ -53,6 +53,52 @@ for theme in themes/*/; do
     grep -q "^language = \\"$language\\"$" "$site/cress.toml"
     grep -q "^host = " "$site/cress.toml"
     cress site build "$site" >/dev/null
+    cp "$site/cress.toml" "$work/base.toml"
+    mkdir -p "$site/static/fonts" "$site/static/css" "$site/snippets"
+    # Font fixtures check publication and template wiring, not browser decoding.
+    printf 'heading font fixture' >"$site/static/fonts/heading.woff2"
+    printf 'body font fixture' >"$site/static/fonts/body.woff2"
+    printf ':root { --check: first; }' >"$site/static/css/first.css"
+    printf ':root { --check: last; }' >"$site/static/css/last.css"
+    printf '<meta name="check-first" content="head">' >"$site/snippets/head-first.html"
+    printf '<meta name="check-last" content="head">' >"$site/snippets/head-last.html"
+    printf '<div data-check="first"></div>' >"$site/snippets/body-first.html"
+    printf '<div data-check="last"></div>' >"$site/snippets/body-last.html"
+    for profile in heading body both; do
+      echo "Building $name ($language, $profile font, custom styles and snippets)"
+      sed 's|^path = "/"$|path = "/company/"|' "$work/base.toml" >"$site/cress.toml"
+      cat >>"$site/cress.toml" <<'CONFIG'
+
+[styles]
+custom = ["static/css/first.css", "static/css/last.css"]
+[snippets]
+head = ["snippets/head-first.html", "snippets/head-last.html"]
+body_end = ["snippets/body-first.html", "snippets/body-last.html"]
+[brand.fonts]
+CONFIG
+      for role in heading body; do
+        if [ "$profile" = "$role" ] || [ "$profile" = both ]; then
+          printf '%s = "static/fonts/%s.woff2"\\n' "$role" "$role" >>"$site/cress.toml"
+        fi
+      done
+      cress site build "$site" >/dev/null
+      cmp "$site/static/css/first.css" "$site/public/css/first.css"
+      cmp "$site/static/css/last.css" "$site/public/css/last.css"
+      for role in heading body; do
+        cmp "$site/static/fonts/$role.woff2" "$site/public/fonts/$role.woff2"
+      done
+      find "$site/public" -type f -name '*.html' -print | while IFS= read -r html; do
+        for role in heading body; do
+          font="src: url(\\"/company/fonts/$role.woff2\\") format(\\"woff2\\")"
+          if [ "$profile" = "$role" ] || [ "$profile" = both ]; then
+            grep -Fq "$font" "$html"
+          elif grep -Fq "$font" "$html"; then
+            echo "Unexpected $role font in $html" >&2
+            exit 1
+          fi
+        done
+      done
+    done
   done
 done
 """

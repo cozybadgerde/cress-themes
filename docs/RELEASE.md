@@ -6,13 +6,14 @@ The tags in this guide are examples; replace them with your release tags.
 
 ## Versioning
 
-The collection uses SemVer tags such as `v0.2.0-pre.0` and `v0.2.0`.
-Its version is independent of the Cress version. Each theme declares its
-supported Cress major and minimum version in `theme.json`; the checks build
-all themes against the Cress version pinned in `mise.toml`.
+The collection uses SemVer tags such as `v1.1.0-pre.0` and `v1.1.0`.
+Starting with 1.1.0, its major/minor version follows the Cress release line
+it targets. Patch releases can ship theme fixes separately from Cress.
+The jump from 0.3.0 to 1.1.0 establishes this alignment.
 
-Use a collection minor release for a new theme or a visible theme change,
-and a patch release for fixes only. Theme APIs may change during 0.x releases.
+Each theme declares its supported Cress major and minimum version in
+`theme.json`; version numbers alone do not define compatibility. The checks
+build all themes against the Cress version pinned in `mise.toml`.
 Every theme's `theme.json` uses the collection's major.minor.patch version,
 including themes whose content has not changed. Keep theme versions unchanged
 during development and update them together when preparing a release.
@@ -20,7 +21,7 @@ Describe breaking theme changes in the release notes.
 
 The workflow accepts full SemVer, including prerelease identifiers and
 build metadata. Prerelease tags use the target final theme version: for
-`v0.2.0-pre.0`, every theme declares `0.2.0`. Build metadata does not affect
+`v1.1.0-pre.0`, every theme declares `1.1.0`. Build metadata does not affect
 theme versions or version precedence.
 
 For comparison, it selects the highest lower collection version whose tag
@@ -34,10 +35,10 @@ Before tagging, compare the theme directories with that baseline, for
 example:
 
 ```sh
-git diff --stat v0.1.2 -- themes/
+git diff --stat v0.3.0 -- themes/
 ```
 
-Replace `v0.1.2` with the applicable baseline. Set the version in every
+Replace `v0.3.0` with the applicable baseline. Set the version in every
 theme's `theme.json` to the target release version. Commit these changes before
 creating the tag. A pushed tag keeps pointing to its original commit after a
 failed release run, even when later commits change the theme versions.
@@ -45,8 +46,33 @@ failed release run, even when later commits change the theme versions.
 ## Prepare a release
 
 The signed release tag sets the collection version and must match all theme
-versions.
-Run `mise run check` before committing and tagging.
+versions. Freeze features during release preparation; fix confirmed release
+blockers only.
+
+Complete these local checks before committing:
+
+1. Review the diff against the previous collection tag. Check every manifest,
+   the Cress pin, template hooks, and migration notes. Keep default layouts
+   and typography unchanged unless the release explicitly changes them.
+2. Run `mise run check`. This covers both languages, default builds, and
+   independent heading/body font configurations with custom CSS and snippets.
+3. Check all themes in Chromium, Firefox, and WebKit at desktop and narrow
+   widths. Cover landing, lists with and without images, article, tour, and
+   404 pages. Check keyboard navigation, visible focus, 200% text sizing and
+   zoom-equivalent reflow, and supported dark mode. Use real WOFF2 fonts;
+   verify custom fonts, failed-font fallbacks, CSS order, and snippet placement.
+4. Package the candidate as complete theme ZIPs using the workflow's file
+   layout. Test archive integrity and checksums, then extract every ZIP into
+   a fresh site and build it with the minimum supported Cress version.
+   Test one upgrade from the previous release by replacing the whole theme
+   directory while preserving site content and configuration.
+
+When testing an uncommitted candidate, package the current tracked worktree
+files explicitly. `git archive HEAD` packages the last commit, not pending
+changes. Local tests do not verify GitHub's published assets or signatures.
+
+Commit and push only after these checks pass. Require green GitHub CI on
+that commit before creating a prerelease tag.
 
 ## Publish a prerelease
 
@@ -56,8 +82,8 @@ push a signed prerelease tag:
 
 ```sh
 git push origin trunk
-git tag -s v0.2.0-pre.0 -m "Release v0.2.0-pre.0"
-git push origin v0.2.0-pre.0
+git tag -s v1.1.0-pre.0 -m "Release v1.1.0-pre.0"
+git push origin v1.1.0-pre.0
 ```
 
 The [Release workflow](../.github/workflows/release.yml) runs the checks,
@@ -80,8 +106,23 @@ Its notes list each theme, its version, and whether it was added, changed,
 or unchanged since the baseline tag. Add explanations of visible changes
 and any breaking theme changes.
 
-Download and verify the assets, extract each ZIP, and build a test site
-with a supported Cress version before promoting the prerelease.
+Before promotion:
+
+1. Require green checks and a successful release workflow on the tagged
+   commit. Review the release notes, including migration instructions.
+2. Download all eight theme ZIPs, `checksums.txt`, and their verification
+   bundles into an empty directory. Verify every signature against the
+   prerelease tag identity, then verify every checksum.
+3. Test every archive's integrity. Confirm each contains one complete theme
+   directory, the expected version, and collection and bundled font licenses.
+   Reject symlinks. Build each extracted theme in a fresh site with the
+   minimum supported Cress version, without other theme packages installed.
+4. Repeat the complete-directory upgrade from the previous release with a
+   downloaded archive. Preserve site content and configuration, and check
+   the rendered result.
+
+Do not promote a candidate with unresolved failures. If source changes are
+needed, commit them and publish a new prerelease tag; do not move an old tag.
 
 ## Promote a prerelease
 
@@ -89,14 +130,17 @@ After validating the prerelease, sign off the final release with a second
 signed tag on the same commit, even if your branch has moved:
 
 ```sh
-git tag -s v0.2.0 'v0.2.0-pre.0^{commit}' -m "Release v0.2.0"
-git push origin v0.2.0
+git tag -s v1.1.0 'v1.1.0-pre.0^{commit}' -m "Release v1.1.0"
+git push origin v1.1.0
 ```
 
 This publishes a separate final release and leaves the prerelease
 available. Each tag triggers its own release run. Theme contents and versions
 stay the same when promoting the same commit; signatures identify the new tag.
 Push each release tag explicitly.
+
+Verify the final release's signatures and checksums too: the final tag has
+its own signing identity even when it points to the prerelease commit.
 
 Only tags with a prerelease suffix before any build metadata are marked as
 prereleases, and they are never marked as latest. Final releases are
@@ -128,7 +172,7 @@ Install [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/)
 3.x and the GitHub CLI. Download and verify Foxglove's final release archive:
 
 ```sh
-tag=v0.2.0
+tag=v1.1.0
 asset=foxglove.zip
 gh release download "$tag" --repo cozybadgerde/cress-themes \
   --pattern "$asset" --pattern "$asset.sigstore.json"
