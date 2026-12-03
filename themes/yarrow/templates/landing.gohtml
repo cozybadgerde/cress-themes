@@ -1,0 +1,13 @@
+{{template "document-start" .}}
+  <main id="main" class="landing" tabindex="-1">
+    <section class="cover{{if .Image}} with-image{{end}}" aria-labelledby="page-title">
+      {{template "title-image" .}}
+      <div class="cover-text">
+        <h1 id="page-title">{{.Title}}</h1>
+        {{with .Excerpt}}<p class="standfirst">{{.}}</p>{{end}}
+        {{template "dates" .}}
+      </div>
+    </section>
+    <div class="prose">{{.Body}}</div>
+  </main>
+{{template "document-end" .}}

@@ -16,6 +16,7 @@ labels. See its `theme.json` for Cress compatibility and the
 | [Woodruff](#woodruff) | Small software and product companies | Forest colors, a full-width hero, and a frosted title card. |
 | [Aster](#aster) | One product and its story | Image-led landing page with an optional primary action. |
 | [Fern](#fern) | Documentation, manuals, and game guides | Stationary desktop navigation and a compact reading layout. |
+| [Yarrow](#yarrow) | Personal CVs, stories, and reviews | Portrait-led personal catalogue with a readable Markdown CV. |
 
 All themes provide landing, list, ordinary, and not-found pages. The sections
 below describe their differences. Each links to the theme's README for page
@@ -139,3 +140,18 @@ Fern has no JavaScript, search, or generated table of contents.
 
 Read the [Fern README](../themes/fern/README.md) for navigation setup,
 content behavior, and syntax highlighting.
+
+## Yarrow
+
+![Yarrow scaffold landing page: a portrait image beside a large title on a warm background.](assets/yarrow.webp)
+
+A personal catalogue for a CV, journal, and reviews. The landing page pairs
+a portrait with the title and optional introduction, then presents the
+Markdown body in a reading column. Lists use ruled entries with room for
+photographs and excerpts.
+
+The landing portrait is cropped; other images keep their proportions. The
+theme works without a portrait or logo.
+
+Read the [Yarrow README](../themes/yarrow/README.md) for page layouts,
+image handling, colors, and typography.
