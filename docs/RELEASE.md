@@ -31,6 +31,13 @@ theme must match the collection's major.minor.patch version. New themes are
 listed as added; with no baseline, all themes are added. Version-only
 updates also count as changed packages.
 
+Release notes also include a changelog generated from Git commit hashes and
+subjects, newest first, without merge commits. Its baseline is the highest
+lower stable collection version reachable from the tagged commit, ignoring
+prereleases. This keeps the full changelog when promoting a prerelease on
+the same commit. With no stable baseline, it includes the complete history.
+The theme table keeps the comparison baseline described above.
+
 Before tagging, compare the theme directories with that baseline, for
 example:
 
@@ -88,8 +95,9 @@ git push origin v1.1.0-pre.0
 
 The [Release workflow](../.github/workflows/release.yml) runs the checks,
 validates versions, creates one ZIP archive per theme and a `checksums.txt`
-file, signs each asset with keyless Cosign, verifies the signatures, and
-publishes a GitHub prerelease containing every theme under `themes/`.
+file, and generates the theme table and commit changelog. It signs each asset
+with keyless Cosign, verifies the signatures, and publishes a GitHub prerelease
+containing every theme under `themes/`.
 
 Tag-triggered runs publish automatically once the checks and signature
 verification pass.
@@ -103,8 +111,9 @@ records are public in Sigstore's transparency log.
 Open the published prerelease on the
 [releases page](https://github.com/cozybadgerde/cress-themes/releases).
 Its notes list each theme, its version, and whether it was added, changed,
-or unchanged since the baseline tag. Add explanations of visible changes
-and any breaking theme changes.
+or unchanged since the baseline tag, followed by the generated commit
+changelog. Review that list and add explanations of visible changes and
+any breaking theme changes.
 
 Before promotion:
 

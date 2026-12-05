@@ -63,6 +63,8 @@ jobs:
           release_version=${release_version%%[-+]*}
           previous=
           previous_key=null
+          previous_stable=
+          previous_stable_key=null
           # Only lower versions reachable from this commit can be a baseline.
           while IFS= read -r tag; do
             key=$(version_key "${tag#v}") || continue
@@ -71,6 +73,14 @@ jobs:
               '$key < $current and ($previous == null or $key > $previous)' >/dev/null; then
               previous=$tag
               previous_key=$key
+            fi
+            version=${tag#v}
+            version=${version%%+*}
+            if [[ "$version" != *-* ]] && jq -en --argjson key "$key" \
+              --argjson current "$current_key" --argjson previous "$previous_stable_key" \
+              '$key < $current and ($previous == null or $key > $previous)' >/dev/null; then
+              previous_stable=$tag
+              previous_stable_key=$key
             fi
           done < <(git tag --merged HEAD --sort=refname --list 'v*')
 
@@ -113,6 +123,18 @@ jobs:
             )
           done
           (cd "$dist" && sha256sum ./*.zip > checksums.txt)
+          printf '\n## Changelog\n\n' >> release-notes.txt
+          changelog_range=HEAD
+          if [[ -n "$previous_stable" ]]; then
+            printf 'Changes since %s.\n\n' "$previous_stable" >> release-notes.txt
+            changelog_range="$previous_stable..HEAD"
+          fi
+          changelog=$(git log --no-merges --format='- %H %s' "$changelog_range")
+          if [[ -n "$changelog" ]]; then
+            printf '%s\n' "$changelog" >> release-notes.txt
+          else
+            printf 'No new commits.\n' >> release-notes.txt
+          fi
       - uses: sigstore/cosign-installer@ba7bc0a3fef59531c69a25acd34668d6d3fe6f22 # v4.1.0
         with:
           cosign-release: v3.1.4
