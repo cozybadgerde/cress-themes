@@ -1,56 +1,72 @@
 (() => {
   const home = new URL(document.currentScript.dataset.home, location.href);
-  const navigation = document.querySelector(".main-nav");
-  if (navigation && !navigation.querySelector('[aria-current="page"]')) {
-    let current;
-    let longest = 0;
+
+  function markCurrentSection() {
+    const navigation = document.querySelector(".main-nav");
+    if (!navigation || navigation.querySelector('[aria-current="page"]')) return;
+
+    let currentLink;
+    let longestMatch = 0;
     for (const link of navigation.querySelectorAll("a[href]")) {
       const url = new URL(link.href);
       if (url.origin !== location.origin || url.hash || url.search) continue;
-      const section = url.pathname.replace(/\/list\/$/, "/");
-      if (section === home.pathname || !section.endsWith("/")) continue;
-      if (location.pathname.startsWith(section) && section.length > longest) {
-        current = link;
-        longest = section.length;
+
+      const sectionPath = url.pathname.replace(/\/list\/$/, "/");
+      if (sectionPath === home.pathname || !sectionPath.endsWith("/")) continue;
+      if (location.pathname.startsWith(sectionPath) && sectionPath.length > longestMatch) {
+        currentLink = link;
+        longestMatch = sectionPath.length;
       }
     }
-    if (current) current.setAttribute("aria-current", "location");
+    if (currentLink) currentLink.setAttribute("aria-current", "location");
   }
 
-  if (!("ResizeObserver" in window)) return;
-  const images = document.querySelectorAll(
-    ".title-image > img, .story-image > a > img, " +
-    ".prose figure > img, .prose figure > a > img, .captioned-image > img"
-  );
-  const update = (image) => {
+  function updateCaptionNotch(image) {
     const frame = image.closest("figure, .captioned-image");
     const caption = frame?.querySelector(":scope > figcaption, :scope > .image-caption");
     if (!caption) return;
+
+    // Measure the actual notch, then keep it only when the photo has room.
     frame.classList.add("caption-notch");
     const photo = image.getBoundingClientRect();
-    const box = caption.getBoundingClientRect();
-    const style = getComputedStyle(caption);
-    const line = parseFloat(style.lineHeight);
-    const padding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-    // Measure the actual notch, then keep it only when the photo has room.
-    const fits = image.complete && image.naturalWidth > 0 &&
-      photo.width >= line * 12 &&
-      Math.abs(frame.getBoundingClientRect().width - photo.width) < 1 &&
-      box.height - padding <= line * 2 + 1 &&
-      box.height + parseFloat(style.fontSize) <= photo.height * .35;
+    const captionBox = caption.getBoundingClientRect();
+    const captionStyle = getComputedStyle(caption);
+    const lineHeight = parseFloat(captionStyle.lineHeight);
+    const verticalPadding = parseFloat(captionStyle.paddingTop) + parseFloat(captionStyle.paddingBottom);
+
+    const imageLoaded = image.complete && image.naturalWidth > 0;
+    const imageWideEnough = photo.width >= lineHeight * 12;
+    const frameMatchesImage = Math.abs(frame.getBoundingClientRect().width - photo.width) < 1;
+    const captionWithinTwoLines = captionBox.height - verticalPadding <= lineHeight * 2 + 1;
+    const captionLeavesPhotoVisible =
+      captionBox.height + parseFloat(captionStyle.fontSize) <= photo.height * .35;
+    const fits = imageLoaded && imageWideEnough && frameMatchesImage &&
+      captionWithinTwoLines && captionLeavesPhotoVisible;
+
     frame.classList.toggle("caption-notch", fits);
-  };
-  const observer = new ResizeObserver((entries) => {
-    for (const { target } of entries) update(target);
-  });
-  for (const image of images) {
-    observer.observe(image);
-    image.addEventListener("load", () => update(image));
   }
-  document.fonts.ready.then(() => {
-    for (const image of images) update(image);
-  });
-  window.addEventListener("resize", () => {
-    for (const image of images) update(image);
-  });
+
+  function observeCaptionFit() {
+    if (!("ResizeObserver" in window)) return;
+
+    const images = document.querySelectorAll(
+      ".title-image > img, .story-image > a > img, " +
+      ".prose figure > img, .prose figure > a > img, .captioned-image > img"
+    );
+    const updateAllCaptions = () => {
+      for (const image of images) updateCaptionNotch(image);
+    };
+    const observer = new ResizeObserver((entries) => {
+      for (const { target } of entries) updateCaptionNotch(target);
+    });
+    for (const image of images) {
+      observer.observe(image);
+      image.addEventListener("load", () => updateCaptionNotch(image));
+    }
+    document.fonts.ready.then(updateAllCaptions);
+    window.addEventListener("resize", updateAllCaptions);
+  }
+
+  markCurrentSection();
+  observeCaptionFit();
 })();
