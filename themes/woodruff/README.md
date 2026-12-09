@@ -37,8 +37,9 @@ ordinary and list pages, and 3:2 for list entries. Use `focus` in the
 image settings to keep the important part in view. Images inside the text
 keep their proportions.
 
-The hero card stays readable over dark images. Very busy images still make
-the frosted card harder to read, so prefer calm photos.
+The frosted surfaces use a 50%-opaque linen background and backdrop blur.
+Prefer calm, lighter photos and check text contrast over the image,
+especially behind the navigation and hero card.
 
 ## Color
 
