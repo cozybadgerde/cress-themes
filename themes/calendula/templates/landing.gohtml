@@ -1,0 +1,13 @@
+{{template "document-start" .}}
+  <main id="main" class="landing" tabindex="-1">
+    <section class="landing-cover{{if .Image}} with-image{{end}}">
+      <header class="cover-copy">
+        <h1 id="page-title">{{.Title}}</h1>
+        {{with .Excerpt}}<p class="standfirst">{{.}}</p>{{end}}
+        {{template "dates" .}}
+      </header>
+      {{template "title-image" .}}
+    </section>
+    <div class="landing-body prose">{{.Body}}</div>
+  </main>
+{{template "document-end" .}}

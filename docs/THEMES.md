@@ -12,6 +12,7 @@ labels. See its `theme.json` for Cress compatibility and the
 | [Foxglove](#foxglove) | Articles, newsletters, and publications | Magazine layout with a full-width lead entry and an editorial grid. |
 | [Bluebell](#bluebell) | Business, product, and personal sites | Rounded glass panels with automatic light and dark appearance. |
 | [Mariposa](#mariposa) | Menus, opening hours, and local news | Serif broadsheet with ruled tables and columns. |
+| [Calendula](#calendula) | Food journals, recipes, and food stories | Warm paper, taped photographs, and an editorial landing page. |
 | [Iris](#iris) | Photography, artwork, and project portfolios | Poster typography and uncropped images at different scales. |
 | [Woodruff](#woodruff) | Small software and product companies | Forest colors, a full-width hero, and a frosted title card. |
 | [Aster](#aster) | One product and its story | Image-led landing page with an optional primary action. |
@@ -74,6 +75,22 @@ images are cropped; images inside the text retain their proportions.
 
 Read the [Mariposa README](../themes/mariposa/README.md) for page layouts,
 table styling, and image settings.
+
+## Calendula
+
+![Calendula landing page: warm paper, a taped food photograph, and an editorial title.](assets/calendula.webp)
+
+A food-journal theme for recipe writers and small food producers. The
+landing page pairs its title and optional excerpt with a captioned image.
+The Markdown body can link to featured stories. List pages arrange entries
+as ruled rows instead of cards.
+
+Article pages use a narrow reading column. Images keep their proportions
+inside articles, while title and list images use fixed crops. Recipes use
+ordinary Markdown headings, lists, and tables.
+
+Read the [Calendula README](../themes/calendula/README.md) for page layouts,
+image behavior, and typography.
 
 ## Iris
 

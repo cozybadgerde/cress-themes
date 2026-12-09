@@ -1,0 +1,25 @@
+{{template "document-start" .}}
+  <main id="main" class="list" tabindex="-1">
+    <header class="page-head">
+      <h1>{{.Title}}</h1>
+      {{template "dates" .}}
+    </header>
+    {{template "title-image" .}}
+    {{with .Body}}<div class="list-intro prose">{{.}}</div>{{end}}
+    {{with .Entries}}
+    <ul class="stories">
+      {{range .}}
+      <li class="story{{if .Image}} has-image{{end}}">
+        {{template "entry-image" .}}
+        <div class="story-text">
+          <h2><a href="{{.URL}}">{{.Title}}</a></h2>
+          {{template "dates" .}}
+          {{with .Excerpt}}<p class="excerpt">{{.}}</p>{{end}}
+        </div>
+      </li>
+      {{end}}
+    </ul>
+    {{end}}
+    {{template "pagination" .}}
+  </main>
+{{template "document-end" .}}
