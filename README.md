@@ -136,6 +136,16 @@ cress site preview --include-snippets my-site
 - [Cress theme developer guide](https://github.com/cozybadgerde/cress/blob/trunk/docs/THEMES.md):
   theme structure, templates, and settings.
 
+## Contact
+
+Contact Cozy Badger:
+
+- Website: [cozybadger.de](https://www.cozybadger.de/)
+- Email: [hello@cozybadger.de](mailto:hello@cozybadger.de)
+- Development: [devel@cozybadger.de](mailto:devel@cozybadger.de)
+- GitHub: [cozybadgerde](https://github.com/cozybadgerde/)
+- LinkedIn: [cozybadgerde](https://www.linkedin.com/company/cozybadgerde)
+
 ## License
 
-The themes are available under the [BSD 3-Clause License](LICENSE).
+[BSD 3-Clause](LICENSE) © Daniel Schier
