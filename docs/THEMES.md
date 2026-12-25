@@ -5,6 +5,13 @@ prefer. Each theme is a standalone Cress package with English and German
 labels. See its `theme.json` for Cress compatibility and the
 [collection README](../README.md#install-a-theme) for installation.
 
+## Before you choose
+
+To preview a theme with your own content, create a site with Cress as
+described in the
+[user guide](https://github.com/cozybadgerde/cress/blob/trunk/docs/USER.md).
+Check the theme's `theme.json` against your Cress version before installing.
+
 ## Choose a theme
 
 | Theme | Choose it for | Main distinction |
@@ -172,3 +179,12 @@ theme works without a portrait or logo.
 
 Read the [Yarrow README](../themes/yarrow/README.md) for page layouts,
 image handling, colors, and typography.
+
+## Next steps
+
+- [Install a theme](../README.md#install-a-theme): add the theme you chose to
+  your site.
+- [Customize a theme](../README.md#customize-a-theme): change fonts, styles,
+  or add HTML snippets.
+- [Developer guide](DEVELOPER.md): create or contribute a theme to this
+  collection.

@@ -1,8 +1,16 @@
 # Release guide
 
-Run the commands below from the repository root. The
-[developer guide](DEVELOPER.md) covers previewing themes and running checks.
-The tags in this guide are examples; replace them with your release tags.
+Follow these steps to prepare, publish, and verify a collection release.
+
+## Before you release
+
+This guide is for maintainers. Check out the repository and install the tools
+in the [developer guide](DEVELOPER.md#before-you-start). You also need Git
+configured to sign tags, GitHub release access, the GitHub CLI, and Cosign
+3.x to verify assets.
+
+Run the commands below from the repository root. The tags in this guide are
+examples; replace them with your release tags.
 
 ## Versioning
 
@@ -198,3 +206,10 @@ downloading all ZIP files and verifying the checksum file's signature, run:
 ```sh
 sha256sum -c checksums.txt
 ```
+
+## Next steps
+
+- [Install a theme](../README.md#install-a-theme): install the published
+  archive in a site.
+- [Developer guide](DEVELOPER.md): preview themes and run the checks for
+  future changes.

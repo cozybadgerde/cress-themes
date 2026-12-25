@@ -10,6 +10,18 @@ Each theme is a standalone package. Installing one doesn't require the others.
 The current themes require Cress 1.1.0 or later within major version 1.
 For Cress 1.0.0, use an older theme release whose manifest supports it.
 
+## Documentation
+
+- [Themes overview](docs/THEMES.md): screenshots and details for each theme.
+- [Developer guide](docs/DEVELOPER.md): create and preview themes, and run
+  the checks.
+- [Release guide](docs/RELEASE.md): sign tags, publish releases, and verify
+  assets.
+- [Cress user guide](https://github.com/cozybadgerde/cress/blob/trunk/docs/USER.md):
+  create, configure, preview, and build a site.
+- [Cress theme developer guide](https://github.com/cozybadgerde/cress/blob/v1.2.0/docs/THEME-DEVELOPMENT.md):
+  theme structure, templates, and settings.
+
 ## Install a theme
 
 Cress reads local themes from the `themes/` folder of your site. To install
@@ -47,20 +59,6 @@ Each theme's `theme.json` lists the Cress versions it supports, and its README
 lists its languages and settings. The
 [Cress user guide](https://github.com/cozybadgerde/cress/blob/trunk/docs/USER.md)
 covers sites and theme selection.
-
-## Upgrade to 1.1.0
-
-The jump from collection 0.3.0 to 1.1.0 matches the Cress release line.
-Upgrade Cress to 1.1.0 before installing these themes. If you stay on Cress
-1.0.0, keep the themes from collection 0.3.0.
-
-Back up any local theme edits, then replace the complete installed theme
-folder with the new archive. Keep your site's content and `cress.toml`;
-neither needs rewriting. Reapply local theme edits deliberately rather than
-merging old template files into the new package.
-
-Default layouts and typography stay the same. Custom fonts, stylesheets,
-and HTML snippets are optional and use the settings below.
 
 ## Customize a theme
 
@@ -124,17 +122,6 @@ include them explicitly, run:
 ```sh
 cress site preview --include-snippets my-site
 ```
-
-## Documentation
-
-- [Themes overview](docs/THEMES.md): screenshots and details for each theme.
-- [Developer guide](docs/DEVELOPER.md): preview themes and run the checks.
-- [Release guide](docs/RELEASE.md): sign tags, publish releases, and verify
-  assets.
-- [Cress user guide](https://github.com/cozybadgerde/cress/blob/trunk/docs/USER.md):
-  create, configure, preview, and build a site.
-- [Cress theme developer guide](https://github.com/cozybadgerde/cress/blob/v1.2.0/docs/THEME-DEVELOPMENT.md):
-  theme structure, templates, and settings.
 
 ## Contact
 

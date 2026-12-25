@@ -4,10 +4,10 @@ Fern is a documentation theme for Cress. It suits small software projects,
 product manuals, and game guides with a mostly flat set of pages.
 
 It requires Cress 1.x, from 1.1.0. Installation is described in the
-[collection README](../../README.md#install-a-theme).
+[collection README](https://github.com/cozybadgerde/cress-themes/blob/trunk/README.md#install-a-theme).
 
 Local heading and body fonts, ordered custom stylesheets, and trusted HTML
-snippets use the standard [Cress customization settings](../../README.md#customize-a-theme).
+snippets use the standard [Cress customization settings](https://github.com/cozybadgerde/cress-themes/blob/trunk/README.md#customize-a-theme).
 Without overrides, the theme keeps its default typography and styles.
 
 ## Navigation

@@ -1,8 +1,19 @@
 # Developer guide
 
-This guide covers working on the themes in this repository. For theme
-structure, templates, and settings, follow the
+Create, preview, and check themes for this collection.
+
+## Before you start
+
+This guide is for contributors familiar with HTML, CSS, and Go HTML
+templates. For the theme structure, templates, and settings, follow the
 [Cress theme developer guide](https://github.com/cozybadgerde/cress/blob/v1.2.0/docs/THEME-DEVELOPMENT.md).
+
+Check out this repository and install [mise](https://mise.jdx.dev/). Install
+the tools pinned in `mise.toml` from the repository root:
+
+```sh
+mise install
+```
 
 Run the commands below from the repository root.
 
@@ -102,4 +113,10 @@ them when you intend to run their trusted HTML in visitors' browsers. See the
 
 CI runs the same checks. Format TOML files with `mise run fmt`.
 
-The [release guide](RELEASE.md) covers packaging, signing, and publishing.
+## Next steps
+
+- [Cress theme developer guide](https://github.com/cozybadgerde/cress/blob/v1.2.0/docs/THEME-DEVELOPMENT.md):
+  the theme contract, templates, and settings.
+- [Themes overview](THEMES.md): compare the collection's themes and their
+  screenshots.
+- [Release guide](RELEASE.md): package, sign, and publish the collection.
