@@ -133,7 +133,7 @@ cress site preview --include-snippets my-site
   assets.
 - [Cress user guide](https://github.com/cozybadgerde/cress/blob/trunk/docs/USER.md):
   create, configure, preview, and build a site.
-- [Cress theme developer guide](https://github.com/cozybadgerde/cress/blob/trunk/docs/THEMES.md):
+- [Cress theme developer guide](https://github.com/cozybadgerde/cress/blob/v1.2.0/docs/THEME-DEVELOPMENT.md):
   theme structure, templates, and settings.
 
 ## Contact

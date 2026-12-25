@@ -2,7 +2,7 @@
 
 This guide covers working on the themes in this repository. For theme
 structure, templates, and settings, follow the
-[Cress theme developer guide](https://github.com/cozybadgerde/cress/blob/trunk/docs/THEMES.md).
+[Cress theme developer guide](https://github.com/cozybadgerde/cress/blob/v1.2.0/docs/THEME-DEVELOPMENT.md).
 
 Run the commands below from the repository root.
 
